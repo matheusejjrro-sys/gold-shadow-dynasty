@@ -1,0 +1,16 @@
+{
+  "name": "金 SHADOW — Dinastia 300 Anos",
+  "short_name": "金 SHADOW",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050505",
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gold-shadow-dynasty",
+  "version": "1.0.0",
+  "description": "金 SHADOW — Simulador de estratégia financeira, geopolítica e sucessão dinástica de 300 anos (28 países, HTML5 + Capacitor Android)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:integrity": "node tests/integrity.test.mjs",
+    "test:economy": "node tests/economy-sim.mjs",
+    "test": "npm run test:integrity && npm run test:economy",
+    "cap:sync": "npx cap sync android",
+    "android:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/core": "^7.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.2.0"
+  }
+}

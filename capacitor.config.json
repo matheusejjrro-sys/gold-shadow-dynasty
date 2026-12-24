@@ -1,0 +1,14 @@
+{
+  "appId": "com.shadowdynasty.kinshadow",
+  "appName": "金 SHADOW",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#050505",
+    "allowMixedContent": false,
+    "captureInput": true
+  }
+}

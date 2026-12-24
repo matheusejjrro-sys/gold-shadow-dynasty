@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="description" content="金 SHADOW — Simulador de estratégia financeira, geopolítica e sucessão dinástica de 300 anos por 28 jurisdições globais." />
+  <title>金 SHADOW — Dinastia 300 Anos</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/shadow.css" />
+</head>
+<body>
+  <!-- ═══ SCREEN 0: LOADING ═══ -->
+  <section id="screen-loading" class="screen active" aria-label="Carregando 金 SHADOW">
+    <div class="loading-inner">
+      <div class="crest-wrap">
+        <img src="assets/icon.png" alt="Emblema Lobo e Coroa" class="crest-img" />
+      </div>
+      <h1 class="brand-hero">金 SHADOW</h1>
+      <p class="loading-sub">IMPÉRIO • GEOPOLÍTICA • 300 ANOS</p>
+      <div class="loading-bar-track">
+        <div id="loading-bar-fill" class="loading-bar-fill"></div>
+      </div>
+      <p id="loading-status" class="loading-status">Inicializando IntegrityGuard...</p>
+    </div>
+  </section>
+
+  <!-- ═══ TAMPER LOCKDOWN ═══ -->
+  <section id="screen-tamper" class="screen" aria-live="assertive">
+    <div class="tamper-card">
+      <div class="tamper-icon">⚠</div>
+      <h2>SESSÃO BLOQUEADA — INTEGRITYGUARD</h2>
+      <p id="tamper-reason" class="tamper-reason">Assinatura de save adulterada ou parâmetro numérico inválido detectado.</p>
+      <p class="tamper-note">
+        No Android/WebView, o JavaScript não apaga o arquivo <code>.apk</code> do sistema;
+        esta camada bloqueia a sessão imediatamente e permite limpar apenas o save corrompido.
+      </p>
+      <button id="btn-tamper-reset" class="btn btn-danger btn-lg">LIMPAR SAVE CORROMPIDO E REINICIAR</button>
+    </div>
+  </section>
+
+  <!-- ═══ SCREEN 1: COVER / TITLE ═══ -->
+  <section id="screen-cover" class="screen" aria-label="Tela inicial 金 SHADOW">
+    <img src="assets/scenes/cover.jpg" alt="" class="cover-bg-img" aria-hidden="true" />
+    <canvas id="cover-canvas" class="cover-canvas" aria-hidden="true"></canvas>
+    <div class="cover-vignette" aria-hidden="true"></div>
+
+    <div class="cover-topbar">
+      <div class="cover-seal">28 JURISDIÇÕES • 300 ANOS</div>
+      <button id="btn-cover-mute" class="icon-btn" title="Som / Mudo" aria-label="Alternar som"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+    </div>
+
+    <main class="cover-content">
+      <div class="cover-emblem-row">
+        <img src="assets/icon.png" alt="Brasão Lobo e Coroa" class="cover-emblem" />
+      </div>
+      <div class="cover-kicker">ANO 1 — DIA 1 &nbsp;|&nbsp; SALDO INICIAL: R$ 150,00</div>
+      <h1 class="cover-title">金 SHADOW</h1>
+      <p class="cover-lore">
+        Das entregas na chuva em um quarto de garagem ao controle de holdings,
+        mídia clandestina e 28 fronteiras fiscais. Construa uma linhagem que sobreviva a três séculos.
+      </p>
+      <div class="cover-actions">
+        <button id="btn-start-game" class="btn btn-gold btn-xl">INICIAR JORNADA</button>
+        <button id="btn-continue-game" class="btn btn-outline btn-xl hidden">CONTINUAR SAVE</button>
+      </div>
+      <p id="cover-save-meta" class="cover-save-meta hidden"></p>
+    </main>
+
+    <footer class="cover-footer">
+      <span>INTEGRITYGUARD ATIVO</span>
+      <span>•</span>
+      <span>OFFLINE READY • CAPACITOR ANDROID</span>
+    </footer>
+  </section>
+
+  <!-- ═══ SCREEN 2: INTRO VIDEO ═══ -->
+  <section id="screen-intro" class="screen" aria-label="Introdução cinematográfica">
+    <video id="intro-video" class="intro-video" src="assets/intro.mp4" playsinline webkit-playsinline muted preload="auto"></video>
+    <div id="intro-fallback" class="intro-fallback hidden">
+      <img src="assets/icon.png" alt="Brasão 金 SHADOW" class="cover-emblem" />
+      <div class="brand-hero">金 SHADOW</div>
+      <p class="loading-sub">ANO 1 — DIA 1 • R$ 150,00 • 28 JURISDIÇÕES</p>
+    </div>
+    <div class="intro-controls">
+      <button id="btn-intro-sound" class="btn btn-ghost">🔇 ATIVAR SOM</button>
+      <button id="btn-skip-intro" class="btn btn-gold">PULAR VÍDEO ▸</button>
+    </div>
+  </section>
+
+  <!-- ═══ SCREEN 3: MAIN GAME ═══ -->
+  <section id="screen-game" class="screen" aria-label="Terminal principal 金 SHADOW">
+    <!-- Fixed Top HUD -->
+    <header id="top-hud" class="top-hud">
+      <div class="hud-group hud-brand">
+        <img src="assets/icon.png" alt="" class="hud-logo" />
+        <div class="hud-level-box">
+          <div class="hud-mini-row">
+            <span class="hud-brand-txt">金</span>
+            <span id="hud-level" class="hud-pill-gold">NV 1</span>
+            <span id="hud-gen" class="hud-pill-muted">G1</span>
+          </div>
+          <div class="mini-bar" title="Experiência">
+            <div id="hud-xp-fill" class="mini-bar-fill fill-gold" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-vitals">
+        <div class="hud-vital">
+          <div class="hud-mini-row"><span>ENERGIA</span><strong id="hud-energy-val">100</strong></div>
+          <div class="mini-bar"><div id="hud-energy-fill" class="mini-bar-fill fill-bull" style="width:100%"></div></div>
+        </div>
+        <div class="hud-vital">
+          <div class="hud-mini-row"><span>SAÚDE</span><strong id="hud-health-val">92%</strong></div>
+          <div class="mini-bar"><div id="hud-health-fill" class="mini-bar-fill fill-bull" style="width:92%"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-money">
+        <div class="hud-cash-item">
+          <span class="hud-label">CAIXA BRL</span>
+          <strong id="hud-brl" class="num gold">R$ 150,00</strong>
+        </div>
+        <div class="hud-cash-item">
+          <span class="hud-label" id="hud-fx-label">USD / ATIVO</span>
+          <strong id="hud-usd" class="num">US$ 0</strong>
+        </div>
+        <div class="hud-cash-item hud-nw-item">
+          <span class="hud-label">PATRIMÔNIO</span>
+          <strong id="hud-nw" class="num bull">R$ 150,00</strong>
+        </div>
+      </div>
+
+      <div class="hud-group hud-clock">
+        <div class="hud-date-box">
+          <strong id="hud-date" class="num">A1 • M1 • D1</strong>
+          <span id="hud-country" class="hud-country-mini">🇧🇷 Brasil</span>
+        </div>
+        <button id="btn-next-day" class="btn btn-gold btn-sm">+1 DIA</button>
+        <button id="btn-next-week" class="btn btn-outline btn-sm" title="Avançar 7 dias">+7</button>
+        <button id="btn-next-month" class="btn btn-outline btn-sm" title="Avançar 30 dias">+30</button>
+        <button id="btn-hud-mute" class="icon-btn" title="Mudo / Som" aria-label="Alternar som"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+        <button id="btn-menu" class="btn btn-ghost btn-sm">MENU</button>
+      </div>
+    </header>
+
+    <!-- Landscape Split Stage -->
+    <div id="main-stage" class="main-stage">
+      <!-- Left: Single Unique Scene Renderer (Zero duplicate DOM layers underneath) -->
+      <aside id="canvas-panel" class="canvas-panel" aria-label="Cenário ativo">
+        <img id="scene-img" class="scene-img" src="assets/scenes/room_work.jpg" alt="Cenário atual" />
+        <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
+        <div class="scene-vignette" aria-hidden="true"></div>
+
+        <div class="scene-top-tags">
+          <div id="scene-jurisdiction-tag" class="scene-tag">🇧🇷 Brasil • IR 22%</div>
+          <div id="scene-leader-tag" class="scene-tag scene-tag-right">G1 • 22a • Foco 35</div>
+        </div>
+
+        <div class="scene-bottom-overlay">
+          <div class="scene-caption-row">
+            <span id="scene-title" class="scene-title">Garagem de Origem</span>
+            <span id="scene-status-badges" class="scene-badges"></span>
+          </div>
+          <div class="scene-shortcuts">
+            <button class="shortcut-btn" data-jump-tab="library">Biblioteca &amp; Ritual</button>
+            <button class="shortcut-btn" data-jump-tab="press">Shadow Press</button>
+            <button class="shortcut-btn" data-jump-tab="empire">Mapa &amp; Império</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Terminal Command Panel -->
+      <main id="terminal-panel" class="terminal-panel" aria-label="Terminal de comando">
+        <nav class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="career" role="tab" aria-selected="true">Carreira</button>
+          <button class="tab-btn" data-tab="market" role="tab" aria-selected="false">Bolsa</button>
+          <button class="tab-btn" data-tab="fx" role="tab" aria-selected="false">Câmbio &amp; Vistos</button>
+          <button class="tab-btn" data-tab="press" role="tab" aria-selected="false">Shadow Press</button>
+          <button class="tab-btn" data-tab="library" role="tab" aria-selected="false">Biblioteca</button>
+          <button class="tab-btn" data-tab="empire" role="tab" aria-selected="false">Império</button>
+        </nav>
+        <div id="tab-content" class="tab-content"></div>
+      </main>
+    </div>
+
+    <!-- Fixed Footer Real-Time News Ticker -->
+    <footer id="news-ticker" class="news-ticker" role="button" tabindex="0" title="Clique para abrir o histórico de notícias">
+      <div class="ticker-badge">FEED</div>
+      <div class="ticker-track">
+        <div id="ticker-marquee" class="ticker-marquee"></div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Toasts & Modal Portal -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
