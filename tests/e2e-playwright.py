@@ -168,6 +168,24 @@ def run():
             tamper_page.screenshot(path=str(OUT / '15_tamper_lockdown.png'))
             tamper_page.close()
 
+            # Test direct file:// execution (ZERO web server!)
+            file_page = browser.new_page(viewport={'width': 1280, 'height': 720})
+            file_errors = []
+            file_page.on('console', lambda m: file_errors.append(m.text) if m.type == 'error' else None)
+            file_page.on('pageerror', lambda e: file_errors.append(str(e)))
+            file_page.goto(f'file://{(WWW / "index.html").resolve()}', wait_until='domcontentloaded')
+            file_page.wait_for_selector('#screen-cover.active', timeout=6000)
+            file_page.click('#btn-start-game')
+            file_page.wait_for_selector('#screen-intro.active', timeout=4000)
+            file_page.click('#btn-skip-intro')
+            file_page.wait_for_selector('#screen-game.active', timeout=4000)
+            file_page.click('[data-work-quick="entregador"]')
+            file_page.wait_for_timeout(250)
+            fs = file_page.evaluate('window.__SHADOW_DEBUG__.getStateSummary()')
+            assert fs['cashBrl'] > 150, f'file:// mode failed work shift: {fs}'
+            assert len(file_errors) == 0, f'file:// mode had errors: {file_errors}'
+            file_page.close()
+
             browser.close()
     finally:
         httpd.shutdown()

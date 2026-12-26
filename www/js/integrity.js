@@ -174,11 +174,12 @@ export const IntegrityGuard = {
   },
 
   /** Checks if a save exists and verifies its signature without modifying it. */
-  inspect(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
-    if (!storage) return { exists: false, valid: false, reason: null, state: null };
-    const raw = storage.getItem(SAVE_KEY);
-    if (!raw) return { exists: false, valid: false, reason: null, state: null };
+  inspect(storage = null) {
     try {
+      const store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+      if (!store) return { exists: false, valid: false, reason: null, state: null };
+      const raw = store.getItem(SAVE_KEY);
+      if (!raw) return { exists: false, valid: false, reason: null, state: null };
       const env = JSON.parse(raw);
       if (!env || env.v !== 1 || typeof env.sig !== 'string' || typeof env.payload !== 'string') {
         return { exists: true, valid: false, reason: 'Envelope de save violado ou malformado.', state: null };
@@ -194,7 +195,7 @@ export const IntegrityGuard = {
       }
       return { exists: true, valid: true, reason: null, state, ts: env.ts };
     } catch {
-      return { exists: true, valid: false, reason: 'Save ilegível ou corrompido.', state: null };
+      return { exists: false, valid: false, reason: null, state: null };
     }
   },
 
